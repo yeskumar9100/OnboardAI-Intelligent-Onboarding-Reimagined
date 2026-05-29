@@ -1,0 +1,43 @@
+/**
+ * OnboardIQ — Stitch Design System Override Sheet
+ * Tailwind CSS handles primary styling via CDN.
+ * This file contains only runtime-specific overrides and
+ * component states not expressible through Tailwind utility classes.
+ */
+
+/* Additional active doc button style */
+.active-doc-btn {
+  border-color: rgba(76,215,246,0.45) !important;
+  color: #4cd7f6 !important;
+  background: rgba(76,215,246,0.1) !important;
+}
+
+/* Interview difficulty node active state */
+.diff-node.active-diff {
+  background: rgba(124,58,237,0.2) !important;
+  color: #d2bbff !important;
+  border: 1px solid rgba(124,58,237,0.4) !important;
+}
+
+/* Disabled button */
+.btn-disabled {
+  opacity: 0.4 !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}
+
+/* OCR data label/value styling inside console */
+.ocr-data-label { color: rgba(204,195,216,0.5); }
+.ocr-data-value { color: #e8dfee; font-weight: 600; }
+.ocr-data-value.green { color: #0ce688; }
+
+/* Week card active top border */
+.active-week-card::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #7C3AED, #06B6D4);
+  border-radius: 1rem 1rem 0 0;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+}

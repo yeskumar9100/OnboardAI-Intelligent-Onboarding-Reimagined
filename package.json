@@ -1,0 +1,9 @@
+{
+  "name": "onboard-iq",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx http-server -p 3000",
+    "start": "npx http-server -p 3000"
+  }
+}

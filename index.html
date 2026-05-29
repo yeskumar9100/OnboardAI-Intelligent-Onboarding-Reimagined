@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnboardIQ — Autonomous AI Onboarding Platform</title>
+  <meta name="description" content="AI-powered autonomous employee onboarding — identity verification, video interview, personalized learning paths, and HR reporting.">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant":"#37333e","primary-fixed":"#eaddff","secondary-container":"#03b5d3",
+            "background":"#15121b","surface-container-lowest":"#100d16","on-primary-fixed":"#25005a",
+            "error-container":"#93000a","surface-container-low":"#1d1a24","on-tertiary-container":"#ffe0cd",
+            "primary-fixed-dim":"#d2bbff","on-secondary-fixed-variant":"#004e5c","tertiary-fixed-dim":"#ffb784",
+            "inverse-primary":"#732ee4","surface-tint":"#d2bbff","tertiary":"#ffb784","tertiary-fixed":"#ffdcc6",
+            "error":"#ffb4ab","outline":"#958da1","on-primary":"#3f008e","primary":"#d2bbff",
+            "on-primary-fixed-variant":"#5a00c6","outline-variant":"#4a4455","on-secondary-container":"#00424e",
+            "on-tertiary-fixed-variant":"#713700","inverse-surface":"#e8dfee","secondary-fixed":"#acedff",
+            "on-secondary":"#003640","on-surface-variant":"#ccc3d8","on-error":"#690005",
+            "secondary-fixed-dim":"#4cd7f6","surface-container-highest":"#37333e","inverse-on-surface":"#332f39",
+            "on-background":"#e8dfee","on-error-container":"#ffdad6","secondary":"#4cd7f6",
+            "surface":"#15121b","on-surface":"#e8dfee","on-tertiary":"#4f2500","tertiary-container":"#a15100",
+            "on-secondary-fixed":"#001f26","surface-container-high":"#2c2833","surface-container":"#221e28",
+            "primary-container":"#7c3aed","surface-dim":"#15121b","surface-bright":"#3c3742",
+            "on-primary-container":"#ede0ff","on-tertiary-fixed":"#301400"
+          },
+          borderRadius: { "DEFAULT":"0.5rem","sm":"0.25rem","lg":"0.75rem","xl":"1rem","2xl":"1.5rem","full":"9999px" },
+          spacing: { "gutter":"20px","container-padding":"24px","base":"8px","section-gap":"64px" },
+          fontFamily: { "sans":["Inter","sans-serif"],"mono":["JetBrains Mono","monospace"] },
+          fontSize: {
+            "body-lg":["18px",{lineHeight:"1.6",fontWeight:"400"}],
+            "label-md":["14px",{lineHeight:"1",letterSpacing:"0.05em",fontWeight:"600"}],
+            "headline-md":["24px",{lineHeight:"1.3",fontWeight:"700"}],
+            "display":["48px",{lineHeight:"1.1",letterSpacing:"-0.02em",fontWeight:"900"}],
+            "body-md":["16px",{lineHeight:"1.6",fontWeight:"400"}],
+            "headline-lg":["32px",{lineHeight:"1.2",letterSpacing:"-0.01em",fontWeight:"800"}],
+            "headline-lg-mobile":["24px",{lineHeight:"1.2",fontWeight:"800"}]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *{box-sizing:border-box;} 
+    body{font-family:'Inter',sans-serif;background:#0A0E1A;color:#e8dfee;min-height:100vh;}
+
+    /* ── Glass System ── */
+    .glass-card{background:rgba(26,32,53,0.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid transparent;background-image:linear-gradient(rgba(26,32,53,0.5),rgba(26,32,53,0.5)),linear-gradient(135deg,rgba(255,255,255,0.1) 0%,rgba(255,255,255,0.02) 100%);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:inset 1px 1px 0px 0px rgba(255,255,255,0.12),0 25px 50px -12px rgba(0,0,0,0.5);}
+    .glass-edge{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);box-shadow:inset 0.5px 0.5px 0px rgba(255,255,255,0.08);}
+    .glass-dark{background:rgba(4,7,13,0.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.05);}
+
+    /* ── Buttons ── */
+    .btn-primary{background:linear-gradient(135deg,#7C3AED 0%,#06B6D4 100%);transition:all 0.3s ease;position:relative;overflow:hidden;}
+    .btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#8b5cf6 0%,#22d3ee 100%);opacity:0;transition:opacity 0.3s ease;z-index:1;}
+    .btn-primary:hover{box-shadow:0 0 25px rgba(124,58,237,0.55);transform:translateY(-2px);}
+    .btn-primary:hover::before{opacity:1;}
+    .btn-primary>span,.btn-primary>i{position:relative;z-index:2;}
+    .btn-secondary{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#e8dfee;transition:all 0.3s ease;}
+    .btn-secondary:hover{background:rgba(255,255,255,0.08);border-color:rgba(210,187,255,0.3);color:#fff;}
+    .btn-danger{background:rgba(255,51,102,0.1);border:1px solid rgba(255,51,102,0.3);color:#ff5e97;transition:all 0.3s ease;}
+    .btn-danger:hover{background:rgba(255,51,102,0.2);}
+
+    /* ── Input ── */
+    .input-glass{background:rgba(16,13,22,0.6);border:1px solid rgba(255,255,255,0.08);box-shadow:inset 0 2px 4px rgba(0,0,0,0.3);color:#e8dfee;font-family:'Inter',sans-serif;transition:border-color 0.2s,box-shadow 0.2s;}
+    .input-glass::placeholder{color:rgba(204,195,216,0.4);}
+    .input-glass:focus{outline:none;border-color:#7C3AED;box-shadow:inset 0 2px 4px rgba(0,0,0,0.3),0 0 0 2px rgba(124,58,237,0.25);}
+
+    /* ── Badges ── */
+    .badge-complete{background:rgba(12,230,136,0.1);color:#0ce688;border:1px solid rgba(12,230,136,0.25);}
+    .badge-active{background:rgba(124,58,237,0.15);color:#d2bbff;border:1px solid rgba(124,58,237,0.35);}
+    .badge-pending{background:rgba(255,255,255,0.04);color:#958da1;border:1px solid rgba(255,255,255,0.08);}
+    .badge-recording{background:rgba(255,180,171,0.1);color:#ffb4ab;border:1px solid rgba(255,180,171,0.25);}
+    .badge-warn{background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);}
+    .badge-error{background:rgba(255,51,102,0.1);color:#ff5e97;border:1px solid rgba(255,51,102,0.25);}
+
+    /* ── Animations ── */
+    @keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(210,187,255,0.4);}70%{box-shadow:0 0 0 10px rgba(210,187,255,0);}100%{box-shadow:0 0 0 0 rgba(210,187,255,0);}}
+    @keyframes scan{0%{top:0%;opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{top:100%;opacity:0;}}
+    @keyframes waveBar{0%,100%{height:4px;}50%{height:26px;}}
+    @keyframes ringOut{0%{transform:scale(0.6);opacity:0;}25%{opacity:0.4;}100%{transform:scale(2.2);opacity:0;}}
+    @keyframes nodePulse{0%,100%{box-shadow:0 0 8px rgba(124,58,237,0.6);}50%{box-shadow:0 0 20px rgba(124,58,237,1);}}
+    @keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    @keyframes toastIn{from{transform:translateX(110%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+    @keyframes toastOut{from{transform:translateX(0);opacity:1;}to{transform:translateX(110%);opacity:0;}}
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    .glow-pulse{animation:pulseGlow 2s infinite;}
+    .ai-ring{position:absolute;border:1px solid rgba(124,58,237,0.45);border-radius:50%;animation:ringOut 3.5s linear infinite;}
+    .wave-bar{width:3px;border-radius:2px;background:#7c3aed;animation:waveBar 1.2s ease-in-out infinite;}
+    .wave-bar:nth-child(2){animation-delay:.15s;background:#9b72f0;}
+    .wave-bar:nth-child(3){animation-delay:.3s;background:#06b6d4;}
+    .wave-bar:nth-child(4){animation-delay:.45s;background:#7c3aed;}
+    .wave-bar:nth-child(5){animation-delay:.6s;background:#9b72f0;}
+    .wave-bar:nth-child(6){animation-delay:.75s;background:#06b6d4;}
+    .wave-bar:nth-child(7){animation-delay:.9s;background:#7c3aed;}
+
+    /* ── Layout ── */
+    #particles-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+    .app-layer{position:relative;z-index:10;}
+    .logo-glow{text-shadow:0 0 40px rgba(124,58,237,0.8),0 0 80px rgba(124,58,237,0.4);}
+
+    /* ── View Transitions ── */
+    .view-panel{display:none;opacity:0;flex-direction:column;}
+    .view-panel.active{display:flex;animation:slideUp 0.35s ease forwards;}
+    
+    /* ── Progress Connectors ── */
+    .step-connector{flex:1;height:2px;}
+    .step-connector.done{background:rgba(76,215,246,0.5);}
+    .step-connector.pending{background:rgba(255,255,255,0.08);}
+
+    /* ── OCR / Scanner ── */
+    .laser-line{position:absolute;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#7c3aed,transparent);box-shadow:0 0 12px #d2bbff;animation:scan 2.8s ease-in-out infinite;display:none;}
+    .laser-line.active{display:block;}
+    .ocr-corner{position:absolute;width:18px;height:18px;border-color:#4cd7f6;}
+    .ocr-corner.tl{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid;}
+    .ocr-corner.tr{top:-1px;right:-1px;border-top:2px solid;border-right:2px solid;}
+    .ocr-corner.bl{bottom:-1px;left:-1px;border-bottom:2px solid;border-left:2px solid;}
+    .ocr-corner.br{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid;}
+
+    /* ── Sidebar Navigation ── */
+    .nav-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all 0.2s ease;color:rgba(204,195,216,0.6);font-size:13px;font-weight:600;border:1px solid transparent;}
+    .nav-item:hover{background:rgba(255,255,255,0.05);color:#e8dfee;border-color:rgba(255,255,255,0.05);}
+    .nav-item.active{background:rgba(124,58,237,0.15);color:#d2bbff;border-color:rgba(124,58,237,0.3);}
+    .nav-item.active .nav-icon{color:#7c3aed;}
+    .nav-section-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(204,195,216,0.35);padding:4px 14px 6px;}
+    .nav-badge{font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:auto;}
+
+    /* ── Console Panel (bottom slide) ── */
+    .console-panel{position:fixed;bottom:0;left:240px;right:0;height:220px;background:rgba(4,7,13,0.92);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.07);z-index:40;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);}
+    .console-panel.open{transform:translateY(0);}
+    .console-tab-bar{height:36px;display:flex;align-items:center;gap:0;border-bottom:1px solid rgba(255,255,255,0.05);padding:0 12px;}
+    .console-tab{font-size:11px;font-weight:700;padding:4px 12px;cursor:pointer;border-bottom:2px solid transparent;color:rgba(204,195,216,0.4);transition:all 0.2s;white-space:nowrap;}
+    .console-tab.active-tab{color:#d2bbff;border-color:#7c3aed;}
+
+    /* ── Score Ring ── */
+    .score-ring{fill:none;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease-in-out;}
+    .score-ring-bg{stroke:rgba(255,255,255,0.06);}
+    .readiness-glow{box-shadow:0 0 40px rgba(124,58,237,0.3),inset 0 0 40px rgba(6,182,212,0.05);}
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar{width:5px;height:5px;}
+    ::-webkit-scrollbar-track{background:rgba(255,255,255,0.02);}
+    ::-webkit-scrollbar-thumb{background:rgba(210,187,255,0.15);border-radius:10px;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(210,187,255,0.35);}
+
+    /* ── Toast Notifications ── */
+    .toast-container{position:fixed;top:80px;right:20px;z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+    .toast{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;backdrop-filter:blur(16px);font-size:12px;font-weight:600;pointer-events:all;min-width:260px;max-width:320px;animation:toastIn 0.35s ease forwards;}
+    .toast.removing{animation:toastOut 0.35s ease forwards;}
+    .toast-success{background:rgba(12,230,136,0.12);border:1px solid rgba(12,230,136,0.3);color:#0ce688;}
+    .toast-info{background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.35);color:#d2bbff;}
+    .toast-warn{background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:#f59e0b;}
+    .toast-error{background:rgba(255,51,102,0.12);border:1px solid rgba(255,51,102,0.3);color:#ff5e97;}
+
+    /* ── Camera Video Element ── */
+    #live-camera-video{width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0;z-index:6;transform:scaleX(-1);}
+    #live-camera-video.active{display:block;}
+
+    /* ── Agent Status Card in sidebar ── */
+    .agent-status-dot{width:6px;height:6px;border-radius:50%;}
+    .agent-status-dot.idle{background:#958da1;}
+    .agent-status-dot.running{background:#7c3aed;animation:pulseGlow 1.5s infinite;}
+    .agent-status-dot.done{background:#0ce688;}
+    .agent-status-dot.error{background:#ff5e97;}
+
+    /* ── Console Box ── */
+    .console-box{background:rgba(4,7,13,0.75);border:1px solid rgba(255,255,255,0.06);font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;color:#ccc3d8;}
+
+    /* ── Active Week card gradient top bar ── */
+    .week-card-active::before{content:'';display:block;position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7C3AED,#06B6D4);border-radius:0.75rem 0.75rem 0 0;}
+
+    /* ── Progress bar fill ── */
+    .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7C3AED,#06B6D4);transition:width 0.6s ease;}
+    
+    /* ── Spinner ── */
+    .spinner{width:16px;height:16px;border:2px solid rgba(210,187,255,0.2);border-top-color:#d2bbff;border-radius:50%;animation:spin 0.8s linear infinite;display:inline-block;}
+
+    /* ── Camera permission banner ── */
+    #cam-permission-banner{display:none;}
+    #cam-permission-banner.show{display:flex;}
+  </style>
+</head>
+<body class="text-on-background antialiased relative overflow-x-hidden">
+
+  <!-- Ambient glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute top-[-20%] left-[-10%] w-[55%] h-[55%] rounded-full" style="background:radial-gradient(circle,rgba(124,58,237,0.13) 0%,transparent 70%);filter:blur(60px);"></div>
+    <div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full" style="background:radial-gradient(circle,rgba(6,182,212,0.12) 0%,transparent 70%);filter:blur(80px);"></div>
+  </div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ── TOAST CONTAINER ── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- TOP APP BAR -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <header class="app-layer sticky top-0 z-50 w-full flex items-center justify-between px-6 h-16 bg-surface/60 backdrop-blur-md border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-primary-container/30 border border-primary/40 flex items-center justify-center" style="box-shadow:0 0 14px rgba(124,58,237,0.5);animation:nodePulse 2s ease-in-out infinite;">
+        <span class="material-symbols-outlined text-primary-fixed text-[18px]" style="font-variation-settings:'FILL' 1;">hub</span>
+      </div>
+      <span class="font-black tracking-tight text-[20px]" style="background:linear-gradient(135deg,#fff 0%,#d2bbff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">OnboardIQ</span>
+      <span class="hidden md:block badge-active px-2 py-0.5 rounded-full text-[9px] font-bold tracking-widest">v2.0 BETA</span>
+    </div>
+    <!-- Center: Pipeline Progress Bar -->
+    <div class="hidden md:flex items-center gap-3 flex-1 max-w-sm mx-8">
+      <span class="text-[10px] text-on-surface-variant/50 font-mono shrink-0">PIPELINE</span>
+      <div class="flex-1 h-1 rounded-full bg-white/5 overflow-hidden">
+        <div class="progress-fill" id="header-progress-bar" style="width:0%;"></div>
+      </div>
+      <span class="text-[10px] text-on-surface-variant/50 font-mono shrink-0" id="header-progress-label">0/5</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-2">
+        <div class="badge-complete flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>GDPR
+        </div>
+        <div class="badge-active flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold">AES-256</div>
+      </div>
+      <span id="system-time" class="font-mono text-[10px] text-on-surface-variant/40 hidden lg:block"></span>
+      <!-- Console Toggle -->
+      <button id="btn-toggle-console" class="btn-secondary flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold" title="Toggle Agent Console">
+        <span class="material-symbols-outlined text-[15px]">terminal</span>
+        <span class="hidden sm:inline">Console</span>
+      </button>
+      <!-- HR Profile -->
+      <div class="w-8 h-8 rounded-full bg-surface-container-highest border border-white/10 flex items-center justify-center cursor-pointer" title="HR Admin">
+        <span class="material-symbols-outlined text-on-surface-variant text-[18px]">admin_panel_settings</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- MAIN LAYOUT -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="app-layer flex" style="min-height:calc(100vh - 64px - 40px);">
+
+    <!-- ── SIDEBAR NAVIGATION ── -->
+    <aside class="w-60 shrink-0 border-r border-white/[0.07] bg-surface-container-lowest/80 backdrop-blur-xl flex flex-col sticky top-16 h-[calc(100vh-64px)] overflow-y-auto">
+
+      <!-- Candidate Info Block -->
+      <div class="p-4 border-b border-white/[0.06]">
+        <div class="glass-edge rounded-xl p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#7C3AED,#06B6D4);">
+            <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings:'FILL' 1;">person</span>
+          </div>
+          <div class="min-w-0">
+            <div class="text-white font-bold text-xs truncate" id="sidebar-candidate-name">—</div>
+            <div class="text-on-surface-variant/60 text-[10px] truncate" id="sidebar-candidate-role">No pipeline active</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="p-3 flex flex-col gap-1">
+        <div class="nav-section-label">Pipeline Stages</div>
+
+        <div class="nav-item active" id="nav-setup" onclick="navigateTo('hrSetup')">
+          <span class="material-symbols-outlined nav-icon text-[18px]">rocket_launch</span>
+          <span>HR Setup</span>
+          <span class="nav-badge badge-active" id="nav-badge-setup">ACTIVE</span>
+        </div>
+
+        <div class="nav-item" id="nav-landing" onclick="navigateTo('candidateLanding')">
+          <span class="material-symbols-outlined nav-icon text-[18px]">login</span>
+          <span>Candidate Portal</span>
+          <span class="nav-badge badge-pending text-[9px]" id="nav-badge-landing">LOCKED</span>
+        </div>
+
+        <div class="nav-item" id="nav-verify" onclick="navigateTo('idVerification')">
+          <span class="material-symbols-outlined nav-icon text-[18px]">verified_user</span>
+          <span>ID Verification</span>
+          <span class="nav-badge badge-pending text-[9px]" id="nav-badge-verify">LOCKED</span>
+        </div>
+
+        <div class="nav-item" id="nav-interview" onclick="navigateTo('videoInterview')">
+          <span class="material-symbols-outlined nav-icon text-[18px]">video_call</span>
+          <span>AI Interview</span>
+          <span class="nav-badge badge-pending text-[9px]" id="nav-badge-interview">LOCKED</span>
+        </div>
+
+        <div class="nav-item" id="nav-learning" onclick="navigateTo('learningPath')">
+          <span class="material-symbols-outlined nav-icon text-[18px]">school</span>
+          <span>Learning Path</span>
+          <span class="nav-badge badge-pending text-[9px]" id="nav-badge-learning">LOCKED</span>
+        </div>
+
+        <div class="nav-item" id="nav-report" onclick="navigateTo('hrReport')">
+          <span class="material-symbols-outlined nav-icon text-[18px]">assessment</span>
+          <span>HR Report</span>
+          <span class="nav-badge badge-pending text-[9px]" id="nav-badge-report">LOCKED</span>
+        </div>
+
+        <div class="mt-3 nav-section-label">System</div>
+
+        <div class="nav-item" id="nav-agents" onclick="showAgentsPanel()">
+          <span class="material-symbols-outlined nav-icon text-[18px]">smart_toy</span>
+          <span>Agent Status</span>
+        </div>
+
+        <div class="nav-item" id="nav-settings" onclick="showSettingsPanel()">
+          <span class="material-symbols-outlined nav-icon text-[18px]">settings</span>
+          <span>Settings</span>
+        </div>
+      </nav>
+
+      <!-- Agent Status Cards -->
+      <div class="p-3 border-t border-white/[0.06] mt-auto">
+        <div class="nav-section-label mb-2">Active Agents</div>
+        <div class="flex flex-col gap-2" id="sidebar-agent-status">
+          <!-- Populated by JS -->
+          <div class="flex items-center gap-2 py-1"><div class="agent-status-dot idle"></div><span class="text-[11px] text-on-surface-variant/60">InviteAgent</span><span class="ml-auto text-[9px] font-mono text-on-surface-variant/40">IDLE</span></div>
+          <div class="flex items-center gap-2 py-1"><div class="agent-status-dot idle"></div><span class="text-[11px] text-on-surface-variant/60">VerifyAgent</span><span class="ml-auto text-[9px] font-mono text-on-surface-variant/40">IDLE</span></div>
+          <div class="flex items-center gap-2 py-1"><div class="agent-status-dot idle"></div><span class="text-[11px] text-on-surface-variant/60">VideoAgent</span><span class="ml-auto text-[9px] font-mono text-on-surface-variant/40">IDLE</span></div>
+          <div class="flex items-center gap-2 py-1"><div class="agent-status-dot idle"></div><span class="text-[11px] text-on-surface-variant/60">LearningAgent</span><span class="ml-auto text-[9px] font-mono text-on-surface-variant/40">IDLE</span></div>
+          <div class="flex items-center gap-2 py-1"><div class="agent-status-dot idle"></div><span class="text-[11px] text-on-surface-variant/60">ReportAgent</span><span class="ml-auto text-[9px] font-mono text-on-surface-variant/40">IDLE</span></div>
+        </div>
+        <!-- Session Key -->
+        <div class="mt-3 pt-3 border-t border-white/[0.05]">
+          <div class="text-[9px] font-bold text-on-surface-variant/30 uppercase tracking-widest mb-1">Session Key</div>
+          <div class="text-[10px] font-mono text-secondary/50 truncate" id="session-key-display">PENDING_AUTH</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── WORKSPACE ── -->
+    <main class="flex-1 overflow-y-auto" id="main-workspace" style="padding-bottom:40px;">
+
+      <!-- ───────────────────────────────────────────── -->
+      <!-- STAGE 0: HR Admin Setup -->
+      <!-- ───────────────────────────────────────────── -->
+      <div class="view-panel active p-8 gap-8" id="view-hr-setup">
+        <!-- Hero -->
+        <div>
+          <div class="inline-flex items-center gap-2 badge-active px-3 py-1 rounded-full text-[11px] font-bold tracking-widest mb-4">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1;">psychology</span>AGENTIC AI PIPELINE
+          </div>
+          <h1 class="text-headline-lg font-black text-white mb-3" style="letter-spacing:-0.01em;">Autonomous Employee<br>Onboarding System</h1>
+          <p class="text-body-md text-on-surface-variant max-w-xl leading-relaxed">Conduct enterprise-grade onboarding — document verification, live video interview, personalized learning — entirely through autonomous AI agents.</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl">
+          <div class="glass-card rounded-xl p-4 text-center">
+            <div class="text-2xl font-black text-primary mb-1">5</div>
+            <div class="text-[10px] text-on-surface-variant/60 font-semibold uppercase tracking-wider">AI Agents</div>
+          </div>
+          <div class="glass-card rounded-xl p-4 text-center">
+            <div class="text-2xl font-black text-secondary mb-1">0</div>
+            <div class="text-[10px] text-on-surface-variant/60 font-semibold uppercase tracking-wider">Human HR Needed</div>
+          </div>
+          <div class="glass-card rounded-xl p-4 text-center">
+            <div class="text-2xl font-black text-tertiary mb-1">100%</div>
+            <div class="text-[10px] text-on-surface-variant/60 font-semibold uppercase tracking-wider">Encrypted</div>
+          </div>
+          <div class="glass-card rounded-xl p-4 text-center">
+            <div class="text-2xl font-black" style="color:#0ce688;">GDPR</div>
+            <div class="text-[10px] text-on-surface-variant/60 font-semibold uppercase tracking-wider">Compliant</div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="glass-card rounded-2xl p-8 max-w-2xl">
+          <div class="mb-6">
+            <span class="text-[11px] font-bold tracking-[1.5px] text-primary uppercase">NEW HIRE INITIALIZATION</span>
+            <p class="text-on-surface-variant text-sm mt-1">Define candidate properties to launch the onboarding pipeline.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div class="flex flex-col gap-2">
+              <label class="text-[11px] font-bold tracking-widest text-on-surface-variant/70 uppercase">Candidate Full Name</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/40 text-[16px]">person</span>
+                <input type="text" id="input-hire-name" value="Sarah Jenkins" placeholder="e.g. Sarah Jenkins" class="input-glass pl-9 pr-4 py-3 rounded-lg text-sm w-full">
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-[11px] font-bold tracking-widest text-on-surface-variant/70 uppercase">Email Address</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/40 text-[16px]">mail</span>
+                <input type="email" id="input-hire-email" value="sarah.jenkins@techcorp.com" class="input-glass pl-9 pr-4 py-3 rounded-lg text-sm w-full">
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-[11px] font-bold tracking-widest text-on-surface-variant/70 uppercase">Job Role</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/40 text-[16px]">work</span>
+                <input type="text" id="input-job-role" value="Senior Full-Stack Engineer" class="input-glass pl-9 pr-4 py-3 rounded-lg text-sm w-full">
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-[11px] font-bold tracking-widest text-on-surface-variant/70 uppercase">Department</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/40 text-[16px]">corporate_fare</span>
+                <select id="input-department" class="input-glass pl-9 pr-4 py-3 rounded-lg text-sm w-full appearance-none cursor-pointer">
+                  <option value="Engineering">Engineering</option>
+                  <option value="Sales">Sales</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="HR">Human Resources</option>
+                  <option value="Product">Product</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <button id="btn-launch-pipeline" class="btn-primary flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+              <span>INITIALIZE PIPELINE</span>
+              <span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+            </button>
+            <span class="text-on-surface-variant/40 text-xs">All fields required to proceed</span>
+          </div>
+        </div>
+
+        <!-- Security Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-3xl">
+          <div class="glass-card rounded-xl p-5 flex gap-4">
+            <div class="w-10 h-10 rounded-full bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings:'FILL' 1;">shield_person</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm mb-1">Identity Guard OCR</h4>
+              <p class="text-on-surface-variant text-xs leading-relaxed">Aadhaar, PAN & biometric liveness verified before any interview begins.</p>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-5 flex gap-4">
+            <div class="w-10 h-10 rounded-full bg-secondary-container/20 border border-secondary/30 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings:'FILL' 1;">encrypted</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm mb-1">Zero HR Exposure</h4>
+              <p class="text-on-surface-variant text-xs leading-relaxed">PII encrypted AES-256-GCM in sandboxed processes. Full GDPR compliance.</p>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-5 flex gap-4">
+            <div class="w-10 h-10 rounded-full" style="background:rgba(255,183,132,0.15);border:1px solid rgba(255,183,132,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings:'FILL' 1;">neurology</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm mb-1">Adaptive NLP Engine</h4>
+              <p class="text-on-surface-variant text-xs leading-relaxed">Real-time speech analysis adjusts question difficulty dynamically.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───────────────────────────────────────────── -->
+      <!-- STAGE 1: Candidate Portal -->
+      <!-- ───────────────────────────────────────────── -->
+      <div class="view-panel items-center justify-center p-8 min-h-full" id="view-candidate-landing">
+        <div class="glass-card rounded-3xl p-10 w-full max-w-lg flex flex-col items-center text-center gap-8">
+          <div class="space-y-3">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-container/20 border border-primary/30 shadow-[0_0_30px_rgba(124,58,237,0.3)]">
+              <span class="material-symbols-outlined text-[40px] text-primary-fixed" style="font-variation-settings:'FILL' 1;">hub</span>
+            </div>
+            <h1 class="logo-glow text-5xl font-black text-white tracking-tight">OnboardIQ</h1>
+            <p class="text-on-surface-variant text-base leading-snug max-w-xs mx-auto">Welcome, <strong class="text-white" id="landing-hire-name">—</strong>!<br>Starting as <strong class="text-primary-fixed" id="landing-job-role">—</strong> in <strong class="text-secondary" id="landing-department">—</strong>.</p>
+          </div>
+          <!-- Step tracker -->
+          <div class="flex items-center w-full">
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-xs font-bold shadow-[0_0_15px_rgba(76,215,246,0.4)]"><span class="material-symbols-outlined text-[15px]" style="font-variation-settings:'FILL' 1;">check</span></div>
+              <span class="text-[9px] text-secondary font-bold">Invite</span>
+            </div>
+            <div class="step-connector done mx-2"></div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold glow-pulse">2</div>
+              <span class="text-[9px] text-primary font-bold">Verify</span>
+            </div>
+            <div class="step-connector pending mx-2"></div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant border border-white/5 flex items-center justify-center text-xs font-bold">3</div>
+              <span class="text-[9px] text-on-surface-variant/50 font-bold">Interview</span>
+            </div>
+            <div class="step-connector pending mx-2"></div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant border border-white/5 flex items-center justify-center text-xs font-bold">4</div>
+              <span class="text-[9px] text-on-surface-variant/50 font-bold">Learn</span>
+            </div>
+            <div class="step-connector pending mx-2"></div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant border border-white/5 flex items-center justify-center text-xs font-bold">5</div>
+              <span class="text-[9px] text-on-surface-variant/50 font-bold">Report</span>
+            </div>
+          </div>
+          <!-- Action -->
+          <div class="w-full glass-edge rounded-xl p-6 text-left space-y-3">
+            <h3 class="font-bold text-white text-sm">Ready to begin Identity Verification?</h3>
+            <p class="text-on-surface-variant text-xs leading-relaxed">Prepare your Aadhaar Card, PAN Card, and signed Offer Letter. Your device camera will be accessed for biometric verification.</p>
+            <button id="btn-start-verification" class="btn-primary w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-white font-bold text-sm shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+              <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+              <span>LAUNCH SECURE CAMERA INTERFACE</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5 text-on-surface-variant/40 text-[11px]">
+            <span class="material-symbols-outlined text-[14px]">lock</span>
+            All data encrypted end-to-end · GDPR compliant
+          </div>
+        </div>
+      </div>
+
+      <!-- ───────────────────────────────────────────── -->
+      <!-- STAGE 2: Identity Verification -->
+      <!-- ───────────────────────────────────────────── -->
+      <div class="view-panel p-8 gap-6" id="view-id-verification">
+        <!-- Header -->
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h1 class="text-headline-lg-mobile md:text-headline-lg font-black text-on-surface">Step 2 of 5: Identity Verification</h1>
+            <div class="badge-active flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold" id="ocr-status-indicator">
+              <span class="w-1.5 h-1.5 rounded-full bg-current"></span>STANDBY
+            </div>
+          </div>
+          <!-- Step bar -->
+          <div class="flex items-center max-w-sm">
+            <div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-xs font-bold shadow-[0_0_12px_rgba(76,215,246,0.3)]"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings:'FILL' 1;">check</span></div>
+            <div class="step-connector done mx-1.5"></div>
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold glow-pulse">2</div>
+            <div class="step-connector pending mx-1.5"></div>
+            <div class="w-7 h-7 rounded-full bg-surface-container-highest border border-white/5 text-on-surface-variant flex items-center justify-center text-xs font-bold">3</div>
+            <div class="step-connector pending mx-1.5"></div>
+            <div class="w-7 h-7 rounded-full bg-surface-container-highest border border-white/5 text-on-surface-variant flex items-center justify-center text-xs font-bold">4</div>
+            <div class="step-connector pending mx-1.5"></div>
+            <div class="w-7 h-7 rounded-full bg-surface-container-highest border border-white/5 text-on-surface-variant flex items-center justify-center text-xs font-bold">5</div>
+          </div>
+        </div>
+
+        <!-- Camera permission banner -->
+        <div id="cam-permission-banner" class="glass-edge rounded-xl p-4 items-center gap-3 border-yellow-500/20 bg-yellow-500/5">
+          <span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings:'FILL' 1;">videocam_off</span>
+          <div class="flex-1">
+            <p class="text-white font-bold text-sm">Camera access required</p>
+            <p class="text-on-surface-variant/70 text-xs">Please allow camera access in your browser to perform biometric verification. Using simulation mode as fallback.</p>
+          </div>
+          <button onclick="requestCamera()" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold shrink-0">
+            <span>Allow Camera</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Camera Panel -->
+          <section class="lg:col-span-7 flex flex-col gap-4">
+            <!-- Camera viewport -->
+            <div class="glass-edge rounded-xl relative overflow-hidden" style="aspect-ratio:16/10;background:#04070c;">
+              <!-- Grid overlay -->
+              <div class="absolute inset-0 opacity-[0.025]" style="background-image:linear-gradient(rgba(255,255,255,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.5) 1px,transparent 1px);background-size:28px 28px;"></div>
+              <!-- REAL webcam video -->
+              <video id="live-camera-video" autoplay muted playsinline></video>
+              <!-- Scanning laser -->
+              <div class="laser-line" id="scan-laser"></div>
+              <!-- Document alignment frame -->
+              <div class="absolute inset-0 flex items-center justify-center" style="z-index:7;">
+                <div class="relative" style="width:58%;height:52%;border:1px dashed rgba(76,215,246,0.35);border-radius:4px;display:flex;align-items:center;justify-content:center;" id="doc-frame">
+                  <span class="ocr-corner tl"></span>
+                  <span class="ocr-corner tr"></span>
+                  <span class="ocr-corner bl"></span>
+                  <span class="ocr-corner br"></span>
+                  <div id="doc-frame-text" class="text-secondary/60 text-[10px] font-bold tracking-widest uppercase text-center px-4">Align Document Inside Frame</div>
+                </div>
+              </div>
+              <!-- Gradient overlay -->
+              <div class="absolute inset-0 bg-gradient-to-b from-transparent to-background/50 z-8 pointer-events-none"></div>
+              <!-- Placeholder (shown when no camera) -->
+              <div id="simulated-camera-view" class="absolute inset-0 flex items-center justify-center" style="z-index:5;">
+                <div class="text-on-surface-variant/20 flex flex-col items-center gap-3">
+                  <span class="material-symbols-outlined text-[48px]" style="font-variation-settings:'FILL' 0;">photo_camera</span>
+                  <span class="font-mono text-[10px] tracking-widest">CAMERA FEED</span>
+                </div>
+              </div>
+              <!-- Camera toolbar overlay -->
+              <div class="absolute bottom-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-3 bg-gradient-to-t from-black/70 to-transparent">
+                <div class="flex items-center gap-2">
+                  <button onclick="requestCamera()" id="btn-cam-start" class="btn-secondary flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold">
+                    <span class="material-symbols-outlined text-[14px]">videocam</span>Start Camera
+                  </button>
+                  <button onclick="stopCamera()" id="btn-cam-stop" class="btn-danger flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold" style="display:none;">
+                    <span class="material-symbols-outlined text-[14px]">videocam_off</span>Stop
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div id="cam-live-badge" class="badge-recording flex items-center gap-1.5 px-2 py-1 rounded-full text-[9px] font-bold" style="display:none;">
+                    <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>LIVE
+                  </div>
+                  <div id="cam-sim-badge" class="badge-warn flex items-center gap-1.5 px-2 py-1 rounded-full text-[9px] font-bold">
+                    <span class="material-symbols-outlined text-[11px]">info</span>SIMULATION
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Doc type buttons -->
+            <div class="grid grid-cols-3 gap-3">
+              <button id="btn-upload-aadhaar" data-doc="aadhaar" class="btn-secondary px-4 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2" style="border-color:rgba(76,215,246,0.4);color:#4cd7f6;background:rgba(76,215,246,0.08);">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1;">badge</span>Aadhaar
+              </button>
+              <button id="btn-upload-pan" data-doc="pan" class="btn-secondary px-4 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[14px]">credit_card</span>PAN Card
+              </button>
+              <button id="btn-upload-offer" data-doc="offer" class="btn-secondary px-4 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[14px]">description</span>Offer Letter
+              </button>
+            </div>
+            <!-- Doc scan progress -->
+            <div class="glass-edge rounded-xl p-4">
+              <div class="text-[10px] font-bold tracking-widest text-on-surface-variant/50 uppercase mb-3">Document Verification Progress</div>
+              <div class="flex gap-3">
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div id="doc-tick-aadhaar" class="w-8 h-8 rounded-full bg-surface-container-highest border border-white/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-on-surface-variant/40 text-[16px]">badge</span>
+                  </div>
+                  <span class="text-[9px] text-on-surface-variant/50 font-bold">AADHAAR</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div id="doc-tick-pan" class="w-8 h-8 rounded-full bg-surface-container-highest border border-white/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-on-surface-variant/40 text-[16px]">credit_card</span>
+                  </div>
+                  <span class="text-[9px] text-on-surface-variant/50 font-bold">PAN CARD</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                  <div id="doc-tick-offer" class="w-8 h-8 rounded-full bg-surface-container-highest border border-white/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-on-surface-variant/40 text-[16px]">description</span>
+                  </div>
+                  <span class="text-[9px] text-on-surface-variant/50 font-bold">OFFER LETTER</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- OCR Stats Panel -->
+          <section class="lg:col-span-5 glass-card rounded-xl p-6 flex flex-col gap-5 h-max">
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+              <div>
+                <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings:'FILL' 1;">document_scanner</span>VerifyAgent
+                </h3>
+                <p class="text-on-surface-variant text-xs mt-0.5">Computer Vision & OCR Engine</p>
+              </div>
+              <div class="badge-active px-3 py-1 rounded-full text-[10px] font-bold" id="verify-status-badge">STANDBY</div>
+            </div>
+            <!-- OCR Terminal -->
+            <div class="flex flex-col gap-2">
+              <span class="text-[10px] font-bold tracking-widest text-on-surface-variant/50 uppercase">Extraction Telemetry</span>
+              <div class="console-box rounded-lg p-4 min-h-[140px] max-h-[200px] overflow-y-auto text-xs" id="ocr-extracted-data">
+                <span class="text-secondary">&gt;</span> Ready. Select document type to initiate scan.
+              </div>
+            </div>
+            <!-- Metrics -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="glass-edge rounded-lg p-3 text-center">
+                <div class="text-[10px] text-on-surface-variant/60 font-semibold mb-1">OCR Confidence</div>
+                <div class="text-2xl font-black text-primary" id="ocr-confidence-val">--%</div>
+              </div>
+              <div class="glass-edge rounded-lg p-3 text-center">
+                <div class="text-[10px] text-on-surface-variant/60 font-semibold mb-1">Liveness Score</div>
+                <div class="text-2xl font-black text-secondary" id="ocr-liveness-val">--%</div>
+              </div>
+            </div>
+            <button id="btn-proceed-interview" disabled class="btn-primary w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-white font-bold text-sm opacity-40 cursor-not-allowed shadow-[0_0_20px_rgba(124,58,237,0.3)]">
+              <span>PROCEED TO VIDEO INTERVIEW</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+            <p class="text-center text-on-surface-variant/40 text-[11px]" id="verify-hint-text">Scan all 3 documents to unlock.</p>
+          </section>
+        </div>
+      </div>
+
+      <!-- ───────────────────────────────────────────── -->
+      <!-- STAGE 3: AI Video Interview -->
+      <!-- ───────────────────────────────────────────── -->
+      <div class="view-panel p-8 gap-6" id="view-video-interview">
+        <div class="flex flex-col gap-4">
+          <h1 class="text-headline-lg-mobile md:text-headline-lg font-black text-on-surface">Step 3 of 5: AI Video Interview</h1>
+          <div class="flex items-center max-w-sm">
+            <div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-xs font-bold"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings:'FILL' 1;">check</span></div>
+            <div class="step-connector done mx-1.5"></div>
+            <div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-xs font-bold"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings:'FILL' 1;">check</span></div>
+            <div class="step-connector done mx-1.5"></div>
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold glow-pulse">3</div>
+            <div class="step-connector pending mx-1.5"></div>
+            <div class="w-7 h-7 rounded-full bg-surface-container-highest border border-white/5 text-on-surface-variant flex items-center justify-center text-xs font-bold">4</div>
+            <div class="step-connector pending mx-1.5"></div>
+            <div class="w-7 h-7 rounded-full bg-surface-container-highest border border-white/5 text-on-surface-variant flex items-center justify-center text-xs font-bold">5</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[600px]">
+          <!-- Video Streams -->
+          <section class="lg:col-span-7 flex flex-col gap-4">
+            <!-- AI Stream -->
+            <div class="glass-edge rounded-xl relative overflow-hidden flex flex-col" style="height:300px;background:radial-gradient(circle,rgba(20,18,27,0.6) 0%,rgba(4,7,13,0.95) 100%);">
+              <div class="absolute top-3 left-3 z-20 text-[10px] font-bold text-on-surface-variant/60 bg-surface/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">AetherFlow Interview Agent</div>
+              <div class="absolute top-3 right-3 z-20 badge-active flex items-center gap-1.5 px-2 py-1 rounded-full text-[9px] font-bold">
+                <span class="w-1 h-1 rounded-full bg-current animate-pulse"></span>AI ACTIVE
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-center gap-4">
+                <div class="relative w-24 h-24 flex items-center justify-center">
+                  <div class="ai-ring w-14 h-14" style="animation-delay:0s;"></div>
+                  <div class="ai-ring w-20 h-20" style="animation-delay:1.2s;"></div>
+                  <div class="ai-ring w-26 h-26" style="animation-delay:2.4s;"></div>
+                  <div class="w-12 h-12 rounded-full flex items-center justify-center relative z-10" style="background:linear-gradient(135deg,#7C3AED,#06B6D4);box-shadow:0 0 30px rgba(124,58,237,0.5);">
+                    <span class="material-symbols-outlined text-white text-[24px]" style="font-variation-settings:'FILL' 1;">psychology</span>
+                  </div>
+                </div>
+                <div class="glass-dark rounded-xl rounded-tl-none px-5 py-3 mx-6 max-w-md">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[10px] font-bold text-primary uppercase tracking-widest">OnboardIQ Agent</span>
+                    <div id="ai-emotion-badge" class="badge-active px-2 py-0.5 rounded-full text-[9px] font-bold">ACTIVE</div>
+                  </div>
+                  <p class="text-on-surface text-xs leading-relaxed italic" id="ai-bubble-text">"Welcome! Your document verification passed. I will now ask role-specific questions to customize your onboarding path..."</p>
+                </div>
+              </div>
+              <div class="absolute top-0 left-0 w-full h-[2px] bg-primary shadow-[0_0_10px_#d2bbff] pointer-events-none" style="animation:scan 3s ease-in-out infinite;position:absolute;"></div>
+            </div>
+            <!-- Candidate Stream -->
+            <div class="glass-edge rounded-xl relative overflow-hidden" style="height:210px;background:radial-gradient(circle,rgba(20,25,40,0.4) 0%,rgba(5,8,15,0.9) 100%);">
+              <!-- Live webcam in interview -->
+              <video id="interview-camera-video" autoplay muted playsinline class="absolute inset-0 w-full h-full object-cover" style="display:none;z-index:6;transform:scaleX(-1);"></video>
+              <div class="absolute top-3 left-3 z-20 text-[10px] font-bold text-on-surface-variant/60 bg-surface/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/10" id="candidate-stream-label">Candidate — WebRTC Feed</div>
+              <div class="absolute top-3 right-3 z-20 badge-recording flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>REC
+              </div>
+              <div id="user-interview-video" class="absolute inset-0 flex items-center justify-center" style="z-index:5;">
+                <svg viewBox="0 0 100 100" width="76" height="76" class="opacity-25">
+                  <circle cx="50" cy="35" r="18" fill="none" stroke="#4cd7f6" stroke-width="1.5"/>
+                  <circle cx="38" cy="33" r="1.5" fill="#4cd7f6" opacity="0.7"/>
+                  <circle cx="62" cy="33" r="1.5" fill="#4cd7f6" opacity="0.7"/>
+                  <path d="M44 44 Q50 48 56 44" fill="none" stroke="#4cd7f6" stroke-width="1" opacity="0.6"/>
+                  <path d="M20 75 C20 58, 80 58, 80 75" fill="none" stroke="rgba(76,215,246,0.4)" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="absolute bottom-4 left-4 z-20 flex items-end gap-0.5" id="user-speech-visual">
+                <div class="wave-bar" style="height:4px;"></div><div class="wave-bar" style="height:4px;"></div>
+                <div class="wave-bar" style="height:4px;"></div><div class="wave-bar" style="height:4px;"></div>
+                <div class="wave-bar" style="height:4px;"></div><div class="wave-bar" style="height:4px;"></div>
+                <div class="wave-bar" style="height:4px;"></div>
+              </div>
+              <div class="absolute bottom-4 right-4 z-20 text-[10px] font-mono text-on-surface-variant/50 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary/80 animate-pulse"></span>STABLE · 32ms
+              </div>
+            </div>
+          </section>
+
+          <!-- NLP Panel -->
+          <section class="lg:col-span-5 glass-card rounded-xl p-6 flex flex-col gap-4 overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+              <div>
+                <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[18px]">closed_caption</span>VideoAgent
+                </h3>
+                <p class="text-on-surface-variant text-xs">Speech-to-Text & NLP</p>
+              </div>
+              <div class="badge-recording flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>REC AUDIO
+              </div>
+            </div>
+            <!-- Question number -->
+            <div class="glass-edge rounded-lg p-3 flex items-center justify-between">
+              <span class="text-[10px] text-on-surface-variant/60 font-semibold">Question Progress:</span>
+              <span class="font-mono text-xs text-primary font-bold" id="question-counter">0 / 3</span>
+            </div>
+            <!-- Difficulty -->
+            <div class="glass-edge rounded-lg p-3 flex items-center justify-between gap-2">
+              <span class="text-[10px] text-on-surface-variant/60 font-semibold">Difficulty:</span>
+              <div class="flex items-center gap-2" id="difficulty-flow-indicators">
+                <span class="diff-node badge-active px-2 py-1 rounded text-[9px] font-bold" data-diff="easy">EASY</span>
+                <span class="text-on-surface-variant/30 text-xs">→</span>
+                <span class="diff-node badge-pending px-2 py-1 rounded text-[9px] font-bold" data-diff="medium">MED</span>
+                <span class="text-on-surface-variant/30 text-xs">→</span>
+                <span class="diff-node badge-pending px-2 py-1 rounded text-[9px] font-bold" data-diff="hard">HARD</span>
+              </div>
+            </div>
+            <!-- Transcript -->
+            <div>
+              <div class="text-[10px] font-bold tracking-widest text-on-surface-variant/50 uppercase mb-2">Live Transcript</div>
+              <div class="console-box rounded-lg p-3 h-24 overflow-y-auto text-xs" id="speech-transcript">
+                Awaiting candidate response...
+              </div>
+            </div>
+            <!-- Sentiment -->
+            <div>
+              <div class="text-[10px] font-bold tracking-widest text-on-surface-variant/50 uppercase mb-3">NLP Sentiment</div>
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-on-surface-variant/80 w-20 shrink-0">Confidence</span>
+                  <div class="flex-1 h-1.5 rounded-full overflow-hidden bg-white/5"><div id="sentiment-fill-confidence" class="h-full rounded-full" style="width:85%;background:#0ce688;transition:width 0.6s ease;"></div></div>
+                  <span id="sentiment-pct-confidence" class="font-mono text-xs text-on-surface-variant/70 w-8 text-right">85%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-on-surface-variant/80 w-20 shrink-0">Hesitation</span>
+                  <div class="flex-1 h-1.5 rounded-full overflow-hidden bg-white/5"><div id="sentiment-fill-hesitation" class="h-full rounded-full" style="width:15%;background:#f59e0b;transition:width 0.6s ease;"></div></div>
+                  <span id="sentiment-pct-hesitation" class="font-mono text-xs text-on-surface-variant/70 w-8 text-right">15%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs text-on-surface-variant/80 w-20 shrink-0">Joy</span>
+                  <div class="flex-1 h-1.5 rounded-full overflow-hidden bg-white/5"><div id="sentiment-fill-joy" class="h-full rounded-full" style="width:10%;background:#4cd7f6;transition:width 0.6s ease;"></div></div>
+                  <span id="sentiment-pct-joy" class="font-mono text-xs text-on-surface-variant/70 w-8 text-right">10%</span>
+                </div>
+              </div>
+            </div>
+            <!-- Actions -->
+            <div class="flex flex-col gap-3 mt-auto pt-2 border-t border-white/[0.05]">
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btn-sim-answer-good" class="btn-secondary py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[14px] text-secondary">thumb_up</span>Proficient
+                </button>
+                <button id="btn-sim-answer-hesitant" class="btn-secondary py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-[14px] text-tertiary">help</span>Hesitant
+                </button>
+              </div>
+              <button id="btn-complete-interview" disabled class="btn-primary w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white font-bold text-sm opacity-40 cursor-not-allowed">
+                <span>CONCLUDE INTERVIEW PHASE</span>
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ───────────────────────────────────────────── -->
+      <!-- STAGE 4: Learning Path -->
+      <!-- ───────────────────────────────────────────── -->
+      <div class="view-panel p-8 gap-6" id="view-learning-path">
+        <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold tracking-[1.5px] text-secondary uppercase mb-2 block">LearningAgent // Curriculum Engine</span>
+            <h1 id="learning-path-title" class="text-headline-lg-mobile font-black text-white">Personalized 30-Day Path</h1>
+            <p class="text-on-surface-variant text-sm mt-1">Synthesized from detected gaps and policy <strong class="text-on-surface">ENG-2026-v4</strong>.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="gap-chips-container"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="timeline-roadmap-container"></div>
+        <div class="flex items-center justify-between pt-2 border-t border-white/[0.07]">
+          <div class="flex items-center gap-2 text-on-surface-variant/50 text-xs">
+            <span class="material-symbols-outlined text-[16px] text-primary">policy</span>
+            Aligned with <span class="text-on-surface font-semibold ml-1">Policy ENG-2026-v4</span>
+          </div>
+          <button id="btn-generate-report" class="btn-primary flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+            <span>DELIVER TO HR SYSTEM</span>
+            <span class="material-symbols-outlined text-[18px]">send</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ───────────────────────────────────────────── -->
+      <!-- STAGE 5: HR Dashboard Report -->
+      <!-- ───────────────────────────────────────────── -->
+      <div class="view-panel p-8 gap-6" id="view-hr-report">
+        <div>
+          <span class="text-[11px] font-bold tracking-[1.5px] text-tertiary uppercase mb-2 block">ReportAgent // Onboarding Synthesis</span>
+          <h1 class="text-headline-lg-mobile md:text-headline-lg font-black text-white">HR Dashboard — Onboarding Report</h1>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Score Card -->
+          <div class="lg:col-span-4 glass-card rounded-2xl p-8 flex flex-col items-center gap-6 readiness-glow">
+            <div class="relative w-44 h-44">
+              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                <defs>
+                  <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#7C3AED"/>
+                    <stop offset="100%" stop-color="#06B6D4"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="42" class="score-ring score-ring-bg" stroke-width="6"/>
+                <circle cx="50" cy="50" r="42" class="score-ring" stroke-width="6" stroke-dasharray="264" id="circular-score-fill" style="stroke:url(#scoreGradient);stroke-dashoffset:26.4;stroke-linecap:round;fill:none;transition:stroke-dashoffset 1.2s ease-in-out;"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="report-score-num" class="text-4xl font-black text-white leading-none">94</span>
+                <span class="text-on-surface-variant/60 text-xs font-semibold">/100</span>
+                <span class="text-[9px] font-bold text-primary tracking-widest mt-1">READINESS</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 justify-center">
+              <div class="badge-complete flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold"><span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">verified</span>IDENTITY VERIFIED</div>
+              <div class="badge-complete px-3 py-1 rounded-full text-[10px] font-bold">GDPR COMPLIANT</div>
+              <div class="badge-complete px-3 py-1 rounded-full text-[10px] font-bold">LIVENESS PASSED</div>
+            </div>
+            <div class="glass-edge rounded-xl p-4 w-full text-center">
+              <h4 class="text-white font-bold text-sm mb-1">System Verdict</h4>
+              <p class="text-secondary text-xs font-bold mb-2">PASSED · AUTO-APPROVE</p>
+              <p class="text-on-surface-variant/60 text-xs leading-relaxed">Excellent response quality. Document hashes match. Zero compliance exceptions.</p>
+            </div>
+          </div>
+          <!-- Details -->
+          <div class="lg:col-span-8 glass-card rounded-2xl p-8 flex flex-col gap-6">
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+              <h2 class="font-black text-white text-lg">Onboarding Synthesis Summary</h2>
+              <button id="btn-export-json" class="btn-secondary flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold">
+                <span class="material-symbols-outlined text-[14px]">content_copy</span>Copy JSON
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><div class="text-[10px] tracking-widest text-on-surface-variant/50 font-bold uppercase mb-1">New Hire</div><div class="text-white font-semibold" id="rep-hire-name">—</div></div>
+              <div><div class="text-[10px] tracking-widest text-on-surface-variant/50 font-bold uppercase mb-1">Target Role</div><div class="text-white font-semibold" id="rep-job-role">—</div></div>
+              <div><div class="text-[10px] tracking-widest text-on-surface-variant/50 font-bold uppercase mb-1">Department</div><div class="text-white font-semibold" id="rep-department">—</div></div>
+              <div><div class="text-[10px] tracking-widest text-on-surface-variant/50 font-bold uppercase mb-1">Encryption SHA</div><div class="text-secondary font-mono text-xs truncate" id="rep-hash">—</div></div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold tracking-widest text-on-surface-variant/50 uppercase mb-3">Agent Execution Log</div>
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-start gap-3 p-3 glass-edge rounded-lg"><div class="w-5 h-5 rounded-full bg-secondary/15 border border-secondary/30 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-secondary text-[12px]" style="font-variation-settings:'FILL' 1;">check</span></div><div><h4 class="text-white text-xs font-bold">InviteAgent: Onboarding Invitations</h4><p class="text-on-surface-variant/60 text-[11px] mt-0.5">Dispatched via dual channels (email + SMS).</p></div></div>
+                <div class="flex items-start gap-3 p-3 glass-edge rounded-lg"><div class="w-5 h-5 rounded-full bg-secondary/15 border border-secondary/30 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-secondary text-[12px]" style="font-variation-settings:'FILL' 1;">check</span></div><div><h4 class="text-white text-xs font-bold">VerifyAgent: OCR Document Scanning</h4><p class="text-on-surface-variant/60 text-[11px] mt-0.5">Aadhaar + PAN verified. Biometric liveness confirmed.</p></div></div>
+                <div class="flex items-start gap-3 p-3 glass-edge rounded-lg"><div class="w-5 h-5 rounded-full bg-secondary/15 border border-secondary/30 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-secondary text-[12px]" style="font-variation-settings:'FILL' 1;">check</span></div><div><h4 class="text-white text-xs font-bold">VideoAgent: NLP Sentiment Evaluation</h4><p class="text-on-surface-variant/60 text-[11px] mt-0.5">3-stage adaptive interview. Sentiment analysis complete.</p></div></div>
+                <div class="flex items-start gap-3 p-3 glass-edge rounded-lg"><div class="w-5 h-5 rounded-full bg-secondary/15 border border-secondary/30 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-secondary text-[12px]" style="font-variation-settings:'FILL' 1;">check</span></div><div><h4 class="text-white text-xs font-bold">LearningAgent: Roadmap Orchestration</h4><p class="text-on-surface-variant/60 text-[11px] mt-0.5">30-day curriculum synthesized for detected gaps.</p></div></div>
+              </div>
+            </div>
+            <div class="badge-warn rounded-xl p-4 flex gap-3 items-start" id="exceptions-panel-box">
+              <span class="material-symbols-outlined text-[18px] text-current shrink-0 mt-0.5">warning</span>
+              <div>
+                <div class="text-xs font-bold tracking-widest uppercase mb-1">Anomalies & Audit Flag</div>
+                <p class="text-[11px] opacity-80" id="exceptions-text">No tampering, biometric mismatch, or deepfake heuristics found. Zero exceptions raised. Auto-approval granted.</p>
+              </div>
+            </div>
+            <div class="flex justify-end pt-2 border-t border-white/[0.07]">
+              <button id="btn-restart-simulation" class="btn-secondary flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-bold">
+                <span class="material-symbols-outlined text-[16px]">refresh</span>Reset Simulation
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- AGENT CONSOLE PANEL (slide up from bottom) -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="console-panel" id="console-panel">
+    <div class="console-tab-bar">
+      <span class="font-mono text-[10px] text-on-surface-variant/30 mr-3">›</span>
+      <button class="console-tab active-tab" onclick="switchConsoleTab('logs')">Agent Logs</button>
+      <button class="console-tab" onclick="switchConsoleTab('json')">JSON Output</button>
+      <button class="console-tab" onclick="switchConsoleTab('security')">Security Audit</button>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="text-[10px] font-mono text-secondary/50" id="session-key-console">KEY: PENDING</span>
+        <button onclick="document.getElementById('console-panel').classList.remove('open')" class="text-on-surface-variant/40 hover:text-white transition-colors ml-2">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto px-4 py-3 font-mono text-[11px] h-[calc(220px-36px)]">
+      <!-- Logs tab -->
+      <div id="console-tab-logs" class="h-full overflow-y-auto" id="agent-console-logs">
+        <div class="text-on-surface-variant/35">&gt; OnboardIQ Agentic Engine v2.0 initialized.</div>
+        <div class="text-on-surface-variant/35">&gt; All 5 agents loaded. Awaiting pipeline activation...</div>
+      </div>
+      <!-- JSON tab (hidden) -->
+      <div id="console-tab-json" style="display:none;" class="h-full overflow-y-auto">
+        <pre class="text-secondary/70 text-[10px] whitespace-pre-wrap" id="json-output-view">// No pipeline data yet. Run the onboarding pipeline first.</pre>
+      </div>
+      <!-- Security tab (hidden) -->
+      <div id="console-tab-security" style="display:none;" class="h-full overflow-y-auto text-[11px]">
+        <div class="text-on-surface-variant/40 mb-2">&gt; Security Audit Log</div>
+        <div id="security-audit-log" class="flex flex-col gap-1">
+          <div class="text-secondary/60">[INIT] AES-GCM-256 cipher initialized</div>
+          <div class="text-secondary/60">[INIT] GDPR data handling policies loaded</div>
+          <div class="text-secondary/60">[INIT] Session token generator ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <footer class="app-layer h-10 border-t border-white/[0.06] bg-surface/60 flex items-center justify-between px-6">
+    <p class="font-mono text-[10px] text-on-surface-variant/30">OnboardIQ v2.0.0 · Autonomous AI Onboarding · AES-GCM-256</p>
+    <span id="system-time-footer" class="font-mono text-[10px] text-on-surface-variant/25"></span>
+  </footer>
+
+  <script src="agents.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Particle System
+    (function(){
+      const c=document.getElementById('particles-canvas');
+      const ctx=c.getContext('2d');let p=[];
+      function init(){c.width=window.innerWidth;c.height=window.innerHeight;p=[];for(let i=0;i<55;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+0.3,vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35,a:Math.random()*0.35+0.05,col:Math.random()>0.5?'124,58,237':'6,182,212'});}
+      function draw(){ctx.clearRect(0,0,c.width,c.height);p.forEach(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;if(pt.x<0||pt.x>c.width)pt.vx*=-1;if(pt.y<0||pt.y>c.height)pt.vy*=-1;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,Math.PI*2);ctx.fillStyle=`rgba(${pt.col},${pt.a})`;ctx.fill();});requestAnimationFrame(draw);}
+      window.addEventListener('resize',init);init();draw();
+    })();
+
+    // Console toggle
+    document.getElementById('btn-toggle-console').addEventListener('click',()=>{
+      document.getElementById('console-panel').classList.toggle('open');
+    });
+
+    // Console tab switcher
+    function switchConsoleTab(tab){
+      ['logs','json','security'].forEach(t=>{
+        document.getElementById('console-tab-'+t).style.display=t===tab?'block':'none';
+        document.querySelectorAll('.console-tab').forEach((el,i)=>{
+          const tabs=['logs','json','security'];
+          el.classList.toggle('active-tab',tabs[i]===tab);
+        });
+      });
+    }
+
+    // Clock
+    function tick(){const n=new Date().toISOString().replace('T',' ').slice(0,19)+' UTC';['system-time','system-time-footer'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=n;});}
+    setInterval(tick,1000);tick();
+
+    // Camera functions (accessible globally for inline onclick)
+    window.requestCamera=function(){if(window.appCameraStart)window.appCameraStart();};
+    window.stopCamera=function(){if(window.appCameraStop)window.appCameraStop();};
+
+    // Nav functions
+    window.navigateTo=function(viewKey){if(window.appNavigateTo)window.appNavigateTo(viewKey);};
+    window.showAgentsPanel=function(){document.getElementById('console-panel').classList.add('open');};
+    window.showSettingsPanel=function(){showToast('Settings panel coming soon.','info');};
+  </script>
+</body>
+</html>
